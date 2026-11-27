@@ -6,8 +6,8 @@
    ========================================================== */
 
 // ====== CONFIGURA AQUÍ ======
-const PZ_API_KEY   = 'pz_PEGA_AQUI_TU_API_KEY';       // tu API key de Play Zone
-const ADMIN_TOKEN  = 'CAMBIA-ESTA-CLAVE-LARGA';        // inventa una clave larga; la pondrás también en Ajustes del panel admin
+const PZ_API_KEY   = 'pz_bd843118ec0226b907b15ef4914a80e3712c3c8c1e25fb09';       // tu API key de Play Zone
+const ADMIN_TOKEN  = 't7kC4wF8As@101124';        // inventa una clave larga; la pondrás también en Ajustes del panel admin
 const ALLOW_ORIGIN = '*';                               // mejor tu dominio, ej. 'https://tuweb.com'
 // ============================
 
