@@ -283,7 +283,8 @@ let D=null;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!D||!D.games)D={users:[],orders:[],games:dg,set:{maint:false,msg:'Estamos mejorando la tienda. Volvemos pronto.',sub:{on:true,name:'Francy VIP',off:10,price:5,desc:'10% de descuento en todas tus recargas'}},ses:null};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('No se pudo guardar: almacenamiento lleno')}};
 let ADM=false;try{ADM=sessionStorage.getItem('fs_adm')==='1'}catch(e){}
-try{if(/desactivar-mantenimiento/.test(location.hash)&&D.set){D.set.maint=false;save();history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+const unMaint=()=>{try{if(/desactivar-mantenimiento/.test(location.hash)&&D.set){D.set.maint=false;save();history.replaceState(null,'',location.pathname+location.search);return true}}catch(e){}return false};
+unMaint();addEventListener('hashchange',()=>{if(unMaint()){toast('Mantenimiento desactivado');render()}});
 let view='inicio',tab='juegos',q='',oF='todas',oTab='compras',authMode='login',at='pedidos',pf='pendiente',cur=null,eg=null,pm='movil',pidv='',chk={};
 const me=()=>D.users.find(u=>u.email===D.ses);
 const price=(u,o)=>{const s=D.set.sub;return u&&u.vip&&s.on?+(o.price*(1-s.off/100)).toFixed(2):o.price};
